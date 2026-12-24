@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: myapp
-          image: nginx:11.21
+          image: nginx:1.27
           ports:
             - containerPort: 80
           readinessProbe:       # pod gets traffic only when this passes
