@@ -4,6 +4,11 @@ metadata:
   name: myapp
 spec:
   replicas: 4
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0   # never go below 4 working pods
+      maxSurge: 1         # add 1 new pod at a time
   selector:
     matchLabels:
       app: myapp
@@ -14,6 +19,12 @@ spec:
     spec:
       containers:
         - name: myapp
-          image: nginx:12.12
+          image: nginx:1.27
           ports:
             - containerPort: 80
+          readinessProbe:       # pod gets traffic only when this passes
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5
